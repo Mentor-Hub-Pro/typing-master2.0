@@ -3,89 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PROVAKAR Typing Master</title>
+    <title>PROVAKAR Typing Master | Ultimate Edition</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        /* Theme Variables */
+        /* ================= Theme Variables ================= */
         :root {
             --bg-color: #0f0c29;
             --bg-gradient: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a2e);
             --card-bg: rgba(30, 41, 59, 0.6);
             --sidebar-bg: rgba(15, 23, 42, 0.8);
             --text-main: #f8fafc;
-            --text-muted: #64748b;
+            --text-muted: #94a3b8;
             --primary: #00f2fe;
             --secondary: #4facfe;
             --accent: #ff00ff;
             --success: #00ff9d;
             --error: #ff073a;
             --warning: #ffea00;
-            --key-border: rgba(255, 255, 255, 0.1);
-            --key-bg: rgba(255,255,255,0.05);
+            --key-border: rgba(255, 255, 255, 0.15);
+            --key-bg: rgba(255, 255, 255, 0.05);
+            --font-family: 'Outfit', sans-serif;
         }
 
-        /* Light Theme */
         [data-theme="light"] {
             --bg-color: #f0f4f8;
             --bg-gradient: linear-gradient(-45deg, #e0eafc, #cfdef3, #e0eafc, #f5f7fa);
             --card-bg: rgba(255, 255, 255, 0.8);
             --sidebar-bg: rgba(255, 255, 255, 0.9);
-            --text-main: #1e293b;
-            --text-muted: #64748b;
+            --text-main: #0f172a;
+            --text-muted: #475569;
             --primary: #0ea5e9;
             --secondary: #3b82f6;
             --accent: #ec4899;
-            --success: #10b981;
-            --error: #ef4444;
-            --warning: #f59e0b;
-            --key-border: rgba(0, 0, 0, 0.1);
-            --key-bg: rgba(0,0,0,0.05);
+            --success: #059669;
+            --error: #e11d48;
+            --warning: #d97706;
+            --key-border: rgba(0, 0, 0, 0.15);
+            --key-bg: rgba(0, 0, 0, 0.03);
         }
 
-        /* Midnight Theme */
         [data-theme="midnight"] {
             --bg-color: #000000;
             --bg-gradient: linear-gradient(-45deg, #000000, #0a0a0a, #111827, #1e1b4b);
             --card-bg: rgba(15, 23, 42, 0.8);
             --sidebar-bg: rgba(0, 0, 0, 0.9);
             --text-main: #f8fafc;
-            --text-muted: #475569;
+            --text-muted: #64748b;
             --primary: #6366f1;
             --secondary: #818cf8;
             --accent: #f472b6;
             --success: #22c55e;
             --error: #dc2626;
             --warning: #eab308;
-            --key-border: rgba(255, 255, 255, 0.05);
-            --key-bg: rgba(255,255,255,0.03);
+            --key-border: rgba(255, 255, 255, 0.1);
+            --key-bg: rgba(255, 255, 255, 0.03);
         }
 
-        /* Retro Theme */
         [data-theme="retro"] {
             --bg-color: #000000;
             --bg-gradient: #000000;
             --card-bg: rgba(0, 0, 0, 0.8);
             --sidebar-bg: rgba(0, 0, 0, 0.9);
             --text-main: #00ff00;
-            --text-muted: #008800;
+            --text-muted: #00aa00;
             --primary: #00ff00;
             --secondary: #00cc00;
             --accent: #00ff00;
             --success: #00ff00;
             --error: #ff0000;
             --warning: #ffff00;
-            --key-border: rgba(0, 255, 0, 0.2);
+            --key-border: rgba(0, 255, 0, 0.3);
             --key-bg: rgba(0, 255, 0, 0.05);
-            font-family: 'JetBrains Mono', monospace; /* Retro font override */
+            --font-family: 'JetBrains Mono', monospace;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Outfit', sans-serif;
+            font-family: var(--font-family);
             background: var(--bg-gradient);
             background-size: 400% 400%;
             animation: gradientBG 15s ease infinite;
@@ -96,172 +94,217 @@
             gap: 20px;
             user-select: none;
             overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
         }
 
         @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
-        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 20px rgba(0, 242, 254, 0.3); } 50% { box-shadow: 0 0 40px rgba(255, 0, 255, 0.4); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 20px rgba(0, 242, 254, 0.2); } 50% { box-shadow: 0 0 40px rgba(255, 0, 255, 0.3); } }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
         .glass { background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--key-border); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); }
 
-        /* Sidebar */
-        .sidebar { width: 260px; height: fit-content; position: sticky; top: 20px; background: var(--sidebar-bg); backdrop-filter: blur(16px); border: 1px solid var(--key-border); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 15px; max-height: 96vh; overflow-y: auto; }
-        .sidebar::-webkit-scrollbar { width: 5px; }
+        /* Sidebar Layout */
+        .sidebar { width: 280px; height: 96vh; position: sticky; top: 20px; background: var(--sidebar-bg); backdrop-filter: blur(16px); border: 1px solid var(--key-border); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; }
+        .sidebar::-webkit-scrollbar { width: 5px; } 
         .sidebar::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 5px; }
         
-        .sidebar-logo h1 { font-size: 1.5rem; font-weight: 900; background: linear-gradient(to right, var(--primary), var(--success), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; text-align: center; }
-        .sidebar-section { border-bottom: 1px solid var(--key-border); padding-bottom: 15px; margin-bottom: 15px; }
+        .sidebar-logo h1 { font-size: 1.5rem; font-weight: 900; background: linear-gradient(to right, var(--primary), var(--success), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 5px; text-align: center; }
+        
+        .player-mini-stats { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--key-border); margin-bottom: 5px; }
+        .player-mini-stats span { font-weight: 800; font-size: 0.9rem; color: var(--warning); }
+        .player-mini-stats .level-text { color: var(--primary); }
+
+        .sidebar-section { border-bottom: 1px solid var(--key-border); padding-bottom: 15px; margin-bottom: 10px; }
         .sidebar-title { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-weight: 700; }
-        .sidebar-btn { width: 100%; background: var(--key-bg); color: var(--text-main); border: 1px solid transparent; padding: 10px 15px; border-radius: 10px; cursor: pointer; font-weight: 600; transition: 0.3s; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-family: 'Outfit', sans-serif; font-size: 0.95rem; }
+        
+        .sidebar-btn { width: 100%; background: var(--key-bg); color: var(--text-main); border: 1px solid transparent; padding: 10px 12px; border-radius: 10px; cursor: pointer; font-weight: 600; transition: 0.3s; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-family: var(--font-family); font-size: 0.95rem; }
         .sidebar-btn:hover { background: rgba(255,255,255,0.1); border-color: var(--key-border); }
         .sidebar-btn.active { background: linear-gradient(45deg, var(--secondary), var(--primary)); color: #000; box-shadow: 0 0 15px var(--primary); }
+        .sidebar-btn.special { background: linear-gradient(45deg, var(--accent), #ff8a00); color: #fff; font-weight: 800; border: none; }
+        .sidebar-btn.special:hover { transform: scale(1.02); box-shadow: 0 0 15px var(--accent); }
         .sidebar-btn .badge { background: var(--error); color: #fff; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
         .sidebar-btn.active .badge { background: #000; color: var(--primary); }
-        
-        .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .theme-btn { padding: 10px; border-radius: 8px; border: 1px solid var(--key-border); cursor: pointer; font-weight: 600; color: var(--text-main); background: var(--key-bg); transition: 0.3s; }
+
+        .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .theme-btn { padding: 8px; border-radius: 8px; border: 1px solid var(--key-border); cursor: pointer; font-weight: 600; color: var(--text-main); background: var(--key-bg); transition: 0.3s; font-family: var(--font-family); }
         .theme-btn:hover { transform: scale(1.05); }
         .theme-btn.active { border-color: var(--primary); box-shadow: 0 0 10px var(--primary); color: var(--primary); }
 
-        .settings-group { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: 0.9rem; cursor: pointer; font-weight: 600; padding: 8px 5px; }
-        .settings-group input { cursor: pointer; width: 18px; height: 18px; accent-color: var(--accent); }
+        .settings-group { display: flex; align-items: center; justify-content: space-between; width: 100%; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; padding: 6px 0; cursor: pointer; }
+        .settings-group input[type="checkbox"] { cursor: pointer; width: 18px; height: 18px; accent-color: var(--accent); }
+        .settings-group select { background: var(--key-bg); color: var(--text-main); border: 1px solid var(--key-border); padding: 4px 8px; border-radius: 6px; font-family: var(--font-family); outline: none; cursor: pointer; }
 
-        /* Main Content */
+        /* Main Content Workspace */
         .main-content { flex: 1; display: flex; flex-direction: column; align-items: center; }
         
+        /* Zen Mode Adjustments */
+        body.zen-mode .sidebar, body.zen-mode .timer-box, body.zen-mode .stats, body.zen-mode .keyboard-area, body.zen-mode .live-chart-container { opacity: 0; pointer-events: none; transition: 0.5s; position: absolute; }
+        body.zen-mode .main-content { justify-content: center; height: 100vh; padding-top: 15vh; }
+
         /* Top Bar */
         .top-bar { width: 100%; max-width: 1000px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 0 10px; }
-        .icon-btn { background: var(--key-bg); color: var(--text-main); border: 1px solid var(--key-border); padding: 10px 15px; border-radius: 10px; cursor: pointer; font-size: 1rem; transition: 0.3s; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+        .icon-btn { background: var(--key-bg); color: var(--text-main); border: 1px solid var(--key-border); padding: 10px 15px; border-radius: 10px; cursor: pointer; font-size: 0.95rem; transition: 0.3s; font-weight: 600; display: flex; align-items: center; gap: 5px; font-family: var(--font-family); }
         .icon-btn:hover { background: var(--primary); color: #000; box-shadow: 0 0 15px var(--primary); }
-        .close-btn { color: var(--error); border-color: rgba(255, 7, 58, 0.5); font-size: 1.2rem; font-weight: 900; }
-        .close-btn:hover { background: var(--error); color: #fff; box-shadow: 0 0 15px var(--error); }
-        
-        .timer-box { background: var(--key-bg); padding: 10px 25px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; color: var(--warning); font-weight: 700; border: 1px solid var(--key-border); text-shadow: 0 0 10px rgba(255, 234, 0, 0.8); }
+        .timer-box { background: var(--key-bg); padding: 10px 25px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; color: var(--warning); font-weight: 800; border: 1px solid var(--key-border); text-shadow: 0 0 15px rgba(255, 234, 0, 0.6); }
 
-        /* Stats Dashboard */
-        .stats { display: flex; gap: 30px; margin-bottom: 25px; padding: 15px 40px; border-radius: 15px; animation: pulseGlow 4s infinite; }
+        /* Stats Bar */
+        .stats { display: flex; gap: 40px; margin-bottom: 25px; padding: 15px 50px; border-radius: 15px; animation: pulseGlow 4s infinite; }
         .stat-box { text-align: center; min-width: 100px; }
-        .stat-box h3 { font-size: 2.5rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
-        .stat-box p { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; }
-        #wpm { color: var(--primary); text-shadow: 0 0 15px var(--primary); } 
-        #accuracy { color: var(--success); text-shadow: 0 0 15px var(--success); } 
-        #errors { color: var(--error); text-shadow: 0 0 15px var(--error); }
+        .stat-box h3 { font-size: 2.8rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; line-height: 1; margin-bottom: 5px; }
+        .stat-box p { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin: 0; }
 
-        /* Normal Typing Area */
-        .typing-container { width: 100%; max-width: 1000px; padding: 50px 40px; border-radius: 20px; margin-bottom: 40px; position: relative; overflow: hidden; border: 1px solid rgba(0, 242, 254, 0.2); }
-        .text-display { font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; line-height: 3.5rem; color: var(--text-muted); height: 10.5rem; overflow: hidden; position: relative; mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 70%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 70%, transparent 100%); }
+        /* Typing Screen */
+        .typing-container { width: 100%; max-width: 1000px; padding: 50px 40px; border-radius: 20px; margin-bottom: 25px; position: relative; overflow: hidden; border: 1px solid rgba(0, 242, 254, 0.2); }
+        .text-display { font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; line-height: 3.5rem; color: var(--text-muted); height: 10.5rem; overflow: hidden; position: relative; mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%); }
         .text-wrapper { position: absolute; top: 0; left: 0; width: 100%; transition: transform 0.2s ease-out; }
-        .char { transition: color 0.05s, background 0.05s; position: relative; }
-        .char.correct { color: var(--success); }
-        .char.incorrect { color: var(--error); background: rgba(255, 7, 58, 0.2); border-radius: 3px; animation: shake 0.1s; }
-        .char.current-word { color: var(--text-main); }
         
-        /* Smooth Caret */
-        .caret { position: absolute; width: 3px; background: var(--primary); border-radius: 2px; box-shadow: 0 0 10px var(--primary); transition: left 0.1s ease, top 0.1s ease; z-index: 10; animation: blink 1s infinite; }
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
-
-        /* Exam Mode Split Screen */
-        .exam-container { width: 100%; max-width: 1000px; margin-bottom: 40px; display: none; flex-direction: column; gap: 20px; }
-        .exam-container.active { display: flex; }
-        .exam-box { padding: 20px; border-radius: 15px; height: 200px; overflow-y: auto; font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; line-height: 2rem; position: relative; }
-        .exam-master { background: rgba(0,0,0,0.4); border: 1px solid var(--key-border); color: #cbd5e1; }
-        .exam-response { background: rgba(0,0,0,0.2); border: 1px solid var(--primary); color: var(--text-main); }
-        .exam-response::-webkit-scrollbar { width: 8px; }
-        .exam-response::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
-        .exam-title { font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .char { transition: color 0.1s ease, background 0.1s ease, text-shadow 0.1s ease; position: relative; border-radius: 3px; }
+        .char.correct { color: var(--success); text-shadow: 0 0 8px rgba(0, 255, 157, 0.4); }
+        .char.incorrect { color: #ffffff; background: rgba(255, 7, 58, 0.6); border-bottom: 3px solid var(--error); animation: shake 0.15s cubic-bezier(.36,.07,.19,.97) both; }
+        .char.current-word { color: var(--text-main); text-shadow: 0 0 5px rgba(255, 255, 255, 0.2); }
+        
+        /* Dynamic Carets */
+        .caret { position: absolute; background: var(--primary); box-shadow: 0 0 15px var(--primary), 0 0 5px #fff; transition: left 0.1s ease-out, top 0.1s ease-out; z-index: 10; animation: blink 1s infinite; }
+        .caret.style-line { width: 4px; border-radius: 4px; }
+        .caret.style-block { width: 1.1rem; opacity: 0.5; border-radius: 2px; }
+        .caret.style-underline { height: 4px !important; width: 1.1rem; top: auto !important; margin-top: 2.8rem; }
 
         .input-hidden { opacity: 0; position: absolute; z-index: -1; }
-        .focus-prompt { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.8); display: none; justify-content: center; align-items: center; border-radius: 20px; cursor: pointer; color: var(--text-muted); font-size: 1.2rem; backdrop-filter: blur(4px); font-weight: 600; }
+        .focus-prompt { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); display: none; justify-content: center; align-items: center; border-radius: 20px; cursor: pointer; color: var(--text-muted); font-size: 1.4rem; backdrop-filter: blur(5px); font-weight: 700; letter-spacing: 1px; }
 
-        /* 3D Keyboard */
+        /* Exam Mode Split View (TCS iON) */
+        .exam-container { width: 100%; max-width: 1000px; margin-bottom: 25px; display: none; flex-direction: column; gap: 20px; }
+        .exam-container.active { display: flex; }
+        .exam-box { padding: 25px; border-radius: 15px; height: 220px; overflow-y: auto; font-family: 'JetBrains Mono', monospace; font-size: 1.25rem; line-height: 2.4rem; position: relative; }
+        .exam-master { background: rgba(0,0,0,0.5); border: 1px solid var(--key-border); color: #cbd5e1; user-select: none; }
+        .exam-response { background: rgba(0,0,0,0.2); border: 2px solid var(--primary); color: var(--text-main); box-shadow: inset 0 0 20px rgba(0, 242, 254, 0.05); }
+
+        /* 3D Visual Keyboard */
         .keyboard-area { position: relative; max-width: 900px; width: 100%; margin-bottom: 20px; transition: all 0.3s ease; }
         .keyboard-area.hidden { display: none; }
-        .keyboard { background: var(--sidebar-bg); backdrop-filter: blur(10px); padding: 15px; border-radius: 12px; display: flex; flex-direction: column; gap: 6px; transform: perspective(800px) rotateX(15deg); border: 1px solid var(--key-border); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
-        .key-row { display: flex; justify-content: center; gap: 5px; }
-        .key { background: var(--key-bg); color: var(--text-main); width: 40px; height: 48px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.9rem; box-shadow: 0 3px 0 rgba(0,0,0,0.3); transition: all 0.05s; border: 1px solid var(--key-border); }
-        .key.active { background: linear-gradient(to bottom, var(--primary), var(--secondary)); color: #000; transform: translateY(3px); box-shadow: 0 0 0 rgba(0,0,0,0.3), 0 0 25px var(--primary); }
-        .key.space { width: 300px; }
+        .keyboard { background: var(--sidebar-bg); backdrop-filter: blur(10px); padding: 18px; border-radius: 15px; display: flex; flex-direction: column; gap: 8px; transform: perspective(800px) rotateX(15deg); border: 1px solid var(--key-border); box-shadow: 0 25px 50px rgba(0,0,0,0.7); }
+        .key-row { display: flex; justify-content: center; gap: 8px; }
+        .key { background: var(--key-bg); color: var(--text-main); width: 45px; height: 52px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1rem; box-shadow: 0 4px 0 rgba(0,0,0,0.4); transition: all 0.05s ease; border: 1px solid var(--key-border); }
+        .key.active { background: var(--primary); color: #000; transform: translateY(4px); border-color: var(--primary); box-shadow: 0 0 25px var(--primary), inset 0 0 8px rgba(255,255,255,0.6); }
+        .key.space { width: 350px; }
 
-        /* Heatmap Keyboard in Modal */
-        .heatmap-keyboard { display: none; margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 10px; }
-        .heatmap-keyboard.active { display: block; }
-        .heatmap-key { background: var(--key-bg); color: var(--text-muted); width: 35px; height: 40px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.8rem; margin: 2px; border: 1px solid var(--key-border); position: relative; }
-        .heatmap-key.heat-1 { background: rgba(250, 204, 21, 0.4); color: #fff; }
-        .heatmap-key.heat-2 { background: rgba(249, 115, 22, 0.6); color: #fff; }
-        .heatmap-key.heat-3 { background: rgba(239, 68, 68, 0.8); color: #fff; box-shadow: 0 0 10px var(--error); }
-        .heatmap-count { position: absolute; top: -5px; right: -5px; font-size: 0.6rem; background: var(--error); color: #fff; border-radius: 50%; width: 14px; height: 14px; display: flex; align-items: center; justify-content: center; }
-
-        /* Live Chart */
-        .live-chart-container { width: 100%; max-width: 1000px; height: 100px; margin-bottom: 40px; padding: 10px; border-radius: 15px; display: none; }
+        /* Live Graph */
+        .live-chart-container { width: 100%; max-width: 1000px; height: 120px; margin-bottom: 25px; padding: 15px; border-radius: 15px; display: none; border: 1px solid var(--key-border); }
         .live-chart-container.active { display: block; }
 
-        /* Modals */
+        /* Modals Overlay */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 100; padding: 20px; backdrop-filter: blur(8px); }
         .modal-overlay.active { display: flex; }
-        .modal { padding: 40px; border-radius: 20px; text-align: center; max-width: 900px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
-        .modal-close-btn { position: absolute; top: 15px; right: 15px; background: rgba(255, 7, 58, 0.2); color: var(--error); border: 1px solid var(--error); border-radius: 50%; width: 36px; height: 36px; font-size: 1.2rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
-        .modal-close-btn:hover { background: var(--error); color: #fff; transform: rotate(90deg); }
+        .modal { padding: 35px; border-radius: 20px; text-align: center; max-width: 900px; width: 100%; max-height: 92vh; overflow-y: auto; position: relative; }
+        .modal::-webkit-scrollbar { width: 6px; } 
+        .modal::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
         
-        .folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; margin-top: 20px; }
-        .folder-card { background: var(--key-bg); border: 1px solid var(--key-border); padding: 20px; border-radius: 15px; cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-        .folder-card:hover { background: var(--primary); color: #000; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
-        .folder-icon { font-size: 3rem; }
+        .modal h2 { background: linear-gradient(to right, var(--primary), var(--success), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; font-size: 3rem; font-weight: 900; }
+        
+        .action-btn { padding: 12px 30px; border-radius: 10px; border: none; cursor: pointer; font-weight: 800; font-size: 1rem; transition: 0.2s; background: linear-gradient(45deg, var(--primary), var(--secondary)); color: #000; font-family: var(--font-family); letter-spacing: 0.5px; margin: 5px; }
+        .action-btn:hover { transform: scale(1.05) translateY(-2px); box-shadow: 0 10px 25px rgba(0, 242, 254, 0.4); }
+        .action-btn.secondary { background: linear-gradient(45deg, var(--warning), var(--accent)); }
+        
+        /* Lifetime Profile Dashboard */
+        .profile-header { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; }
+        .profile-avatar { font-size: 3.5rem; background: rgba(0,0,0,0.4); border-radius: 50%; width: 90px; height: 90px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--primary); box-shadow: 0 0 20px var(--primary); margin-bottom: 10px; }
+        .xp-bar-container { width: 100%; max-width: 400px; height: 14px; background: rgba(0,0,0,0.5); border-radius: 10px; overflow: hidden; border: 1px solid var(--key-border); margin-top: 10px; }
+        .xp-bar { height: 100%; background: linear-gradient(90deg, var(--secondary), var(--primary)); width: 0%; transition: width 1s ease-out; }
+        
+        .badges-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 15px; }
+        .badge-box { background: rgba(0,0,0,0.4); border: 1px solid var(--key-border); border-radius: 10px; padding: 12px; width: 115px; display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0.35; filter: grayscale(100%); transition: 0.3s; }
+        .badge-box.unlocked { opacity: 1; filter: grayscale(0%); border-color: var(--warning); box-shadow: 0 0 15px rgba(255, 234, 0, 0.2); }
 
-        .modal h2 { background: linear-gradient(to right, var(--primary), var(--success), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; font-size: 3rem; font-weight: 900; letter-spacing: 1px; }
-        .modal-stats { display: flex; justify-content: space-around; margin-bottom: 30px; flex-wrap: wrap; gap: 20px; }
-        .modal-stat h3 { font-size: 3.5rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
-        .modal-stat p { color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
-        .charts-wrapper { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
-        .chart-container { position: relative; height: 250px; flex: 1; min-width: 300px; }
-        .mistake-list-box { text-align: left; margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 10px; max-height: 150px; overflow-y: auto; }
-        .mistake-list-box h4 { color: var(--error); margin-bottom: 10px; }
-        .mistake-word { display: inline-block; background: rgba(255, 7, 58, 0.2); color: var(--error); padding: 5px 10px; margin: 5px; border-radius: 5px; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+        /* Key Heatmap Engine */
+        .heatmap-grid { display: flex; flex-direction: column; gap: 4px; align-items: center; margin-top: 10px; }
+        .heatmap-key { background: var(--key-bg); color: var(--text-muted); width: 32px; height: 38px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; border: 1px solid var(--key-border); position: relative; font-weight: bold; }
+        .heatmap-key.heat-1 { background: rgba(250, 204, 21, 0.6); color: #000; }
+        .heatmap-key.heat-2 { background: rgba(249, 115, 22, 0.8); color: #000; }
+        .heatmap-key.heat-3 { background: rgba(239, 68, 68, 0.9); color: #fff; box-shadow: 0 0 10px var(--error); border-color: var(--error); }
         
-        .action-btn { padding: 12px 40px; border-radius: 8px; border: none; cursor: pointer; font-weight: 800; font-size: 1rem; transition: 0.2s; background: linear-gradient(45deg, var(--primary), var(--secondary)); color: #000; font-family: 'Outfit', sans-serif; letter-spacing: 1px; margin: 5px; }
-        .action-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--primary); }
-        .action-btn.secondary { background: linear-gradient(45deg, var(--accent), var(--warning)); }
-        .finish-btn { background: linear-gradient(45deg, var(--accent), var(--warning)); margin-top: 20px; display: none; }
-        .finish-btn.active { display: inline-block; }
+        /* Charts Engine */
+        .charts-wrapper { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+        .chart-container { position: relative; height: 220px; flex: 1; min-width: 280px; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 12px; border: 1px solid var(--key-border); }
+
+        .mistake-list-box { text-align: left; margin-top: 15px; padding: 15px; background: rgba(255, 7, 58, 0.05); border-radius: 12px; max-height: 140px; overflow-y: auto; border: 1px solid rgba(255, 7, 58, 0.3); }
+        .mistake-word { display: inline-block; background: rgba(255, 7, 58, 0.2); color: #ff879d; padding: 5px 10px; margin: 4px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-weight: 700; border: 1px solid rgba(255, 7, 58, 0.4); }
+
+        /* Toast Popup */
+        .toast { position: fixed; bottom: 20px; right: 20px; background: rgba(15, 23, 42, 0.95); border-left: 5px solid var(--warning); padding: 15px 25px; border-radius: 8px; color: white; display: flex; align-items: center; gap: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform: translateX(130%); transition: 0.4s; z-index: 1000; }
+        .toast.show { transform: translateX(0); }
+
+        #certificate-print { display: none; }
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-print, #certificate-print * { visibility: visible; }
+            #certificate-print { display: flex; position: absolute; left: 0; top: 0; width: 100%; height: 100%; align-items: center; justify-content: center; flex-direction: column; background: #fff; color: #000; padding: 40px; text-align: center; border: 10px solid #0f172a; }
+            .cert-title { font-size: 40px; font-weight: 900; margin-bottom: 20px; color: #0ea5e9; }
+            .cert-stats { font-size: 28px; font-weight: bold; color: #e11d48; margin-top: 20px;}
+            .cert-seal { width: 100px; height: 100px; background: gold; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-top: 30px; border: 5px solid #d97706; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Sidebar -->
-    <div class="sidebar">
+    <!-- Sidebar Workspace -->
+    <div class="sidebar glass" id="sidebar">
         <div class="sidebar-logo">
             <h1>PROVAKAR<br>Typing Master</h1>
         </div>
         
+        <div class="player-mini-stats">
+            <span class="level-text">⭐ Lvl <span id="mini-level">1</span></span>
+            <span>🔥 <span id="mini-streak">0</span> Days</span>
+        </div>
+        
         <div class="sidebar-section">
-            <div class="sidebar-title">Test Types</div>
-            <button class="sidebar-btn" onclick="openParagraphModal()">📁 Practice Tests</button>
-            <button class="sidebar-btn" id="mistake-btn" onclick="startMistakePractice()">⚠️ Mistake Practice <span class="badge" id="mistake-count">0</span></button>
-            <button class="sidebar-btn" id="exam-btn" onclick="setMode('exam')">📝 Exam Mode</button>
+            <button class="sidebar-btn special" onclick="openProfileModal()">👤 Lifetime Dashboard</button>
         </div>
 
         <div class="sidebar-section">
-            <div class="sidebar-title">Quick Modes</div>
-            <button class="sidebar-btn active" id="mode-words" onclick="setMode('words')">Words</button>
-            <button class="sidebar-btn" id="mode-numbers" onclick="setMode('numbers')">Numbers</button>
-            <button class="sidebar-btn" id="mode-advanced" onclick="setMode('advanced')">Advanced</button>
+            <div class="sidebar-title">Modes & Library</div>
+            <button class="sidebar-btn active" id="mode-library" onclick="setMode('library')">📚 Passage Practice</button>
+            <button class="sidebar-btn" id="mode-mistake" onclick="startMistakePractice()">⚠️ Mistake Practice <span class="badge" id="mistake-count">0</span></button>
+            <button class="sidebar-btn" id="mode-exam" onclick="setMode('exam')">📝 Govt Exam (TCS iON)</button>
+            <button class="sidebar-btn" id="mode-words" onclick="setMode('words')">🔤 Words Generator</button>
+            <button class="sidebar-btn" id="mode-numbers" onclick="setMode('numbers')">🔢 Numbers Mode</button>
+            <button class="sidebar-btn" id="mode-advanced" onclick="setMode('advanced')">⚙️ Advanced Symbols</button>
         </div>
 
         <div class="sidebar-section">
             <div class="sidebar-title">Duration</div>
-            <div style="display: flex; flex-wrap: wrap; gap: 5px;">
-                <button class="sidebar-btn" style="width: auto; padding: 8px 12px; margin:0;" onclick="setTime(15)">15s</button>
-                <button class="sidebar-btn" style="width: auto; padding: 8px 12px; margin:0;" onclick="setTime(30)">30s</button>
-                <button class="sidebar-btn active" style="width: auto; padding: 8px 12px; margin:0;" onclick="setTime(60)">1m</button>
-                <button class="sidebar-btn" style="width: auto; padding: 8px 12px; margin:0;" onclick="setTime(600)">10m</button>
-                <button class="sidebar-btn" style="width: auto; padding: 8px 12px; margin:0;" onclick="setTime(900)">15m</button>
-                <button class="sidebar-btn" style="width: auto; padding: 8px 12px; margin:0;" onclick="setTime('infinity')">∞</button>
+            <div style="display: flex; flex-wrap: wrap; gap: 5px;" id="duration-container">
+                <button class="sidebar-btn" style="width: auto; padding: 6px 10px; margin:0;" onclick="setTime(15)">15s</button>
+                <button class="sidebar-btn" style="width: auto; padding: 6px 10px; margin:0;" onclick="setTime(30)">30s</button>
+                <button class="sidebar-btn active" style="width: auto; padding: 6px 10px; margin:0;" onclick="setTime(60)">1m</button>
+                <button class="sidebar-btn" style="width: auto; padding: 6px 10px; margin:0;" onclick="setTime(300)">5m</button>
+                <button class="sidebar-btn" style="width: auto; padding: 6px 10px; margin:0;" onclick="setTime(600)">10m</button>
+                <button class="sidebar-btn" style="width: auto; padding: 6px 10px; margin:0;" onclick="setTime('infinity')">∞</button>
             </div>
         </div>
 
-        <div class="sidebar-section" id="exam-type-selector" style="display: none;">
-            <div class="sidebar-title">Exam Category</div>
-            <button class="sidebar-btn active" id="exam-ssc" onclick="setExamType('ssc')">SSC (DEST)</button>
-            <button class="sidebar-btn" id="exam-railway" onclick="setExamType('railway')">Railway (NTPC)</button>
+        <div class="sidebar-section">
+            <div class="sidebar-title">Pro Tools & Audio</div>
+            <label class="settings-group">Sound 
+                <select id="sound-theme" onchange="setSoundTheme(this.value)">
+                    <option value="none">Off</option>
+                    <option value="tick">Tick</option>
+                    <option value="mech">Mechanical</option>
+                    <option value="type">Typewriter</option>
+                </select>
+            </label>
+            <label class="settings-group"><input type="checkbox" id="punct-toggle" onchange="togglePunctuation()"> Punctuation</label>
+            <label class="settings-group"><input type="checkbox" id="zen-toggle" onchange="toggleZen()"> Zen Mode (Focus)</label>
+            <label class="settings-group"><input type="checkbox" id="no-bs-toggle" onchange="toggleBackspace()"> No Backspace</label>
+            <label class="settings-group"><input type="checkbox" id="hide-kb-toggle" onchange="toggleKeyboard()"> Hide Keyboard</label>
+            <label class="settings-group">Cursor Style
+                <select id="cursor-style" onchange="setCursor(this.value)">
+                    <option value="line">Line</option>
+                    <option value="block">Block</option>
+                    <option value="underline">Underline</option>
+                </select>
+            </label>
         </div>
 
         <div class="sidebar-section">
@@ -273,72 +316,54 @@
                 <button class="theme-btn" onclick="setTheme('retro')">Retro</button>
             </div>
         </div>
-
-        <div class="sidebar-section">
-            <div class="sidebar-title">Settings</div>
-            <label class="settings-group"><input type="checkbox" id="sound-toggle" onchange="toggleSound()"> Sound</label>
-            <label class="settings-group"><input type="checkbox" id="punct-toggle" onchange="togglePunctuation()"> Punctuation</label>
-            <label class="settings-group"><input type="checkbox" id="blind-toggle" onchange="toggleBlindMode()"> Blind Mode</label>
-            <label class="settings-group"><input type="checkbox" id="hide-keyboard-toggle" onchange="toggleKeyboard()"> Hide Keyboard</label>
-        </div>
     </div>
 
-    <!-- Main Content -->
+    <!-- Main Workspace -->
     <div class="main-content">
-        <!-- Top Bar -->
         <div class="top-bar">
-            <div class="top-left">
-                <button class="icon-btn" onclick="goBack()" title="Back to Start">⬅ Back</button>
-            </div>
-            <div style="display:flex; gap:10px; align-items:center;">
-                <button class="icon-btn" onclick="toggleFullscreen()" title="Fullscreen">⛶ Fullscreen</button>
-                <div class="timer-box" id="time-display">01:00</div>
-                <button class="icon-btn close-btn" onclick="closeOrReset()" title="Close / Cut">✖</button>
-            </div>
+            <button class="icon-btn" onclick="toggleZenBtn()">🧘 Zen Mode</button>
+            <div class="timer-box" id="time-display">01:00</div>
+            <button class="icon-btn" onclick="resetTest()">🔄 Restart</button>
         </div>
 
-        <!-- Stats Section -->
-        <div class="stats glass">
-            <div class="stat-box"><h3 id="wpm">0</h3><p>WPM</p></div>
-            <div class="stat-box"><h3 id="accuracy">100%</h3><p>Accuracy</p></div>
-            <div class="stat-box"><h3 id="errors">0</h3><p>Errors</p></div>
+        <div class="stats glass" id="stats-bar">
+            <div class="stat-box"><h3 id="wpm" style="color:var(--primary)">0</h3><p>Net WPM</p></div>
+            <div class="stat-box"><h3 id="accuracy" style="color:var(--success)">100%</h3><p>Accuracy</p></div>
+            <div class="stat-box"><h3 id="errors" style="color:var(--error)">0</h3><p>Errors</p></div>
         </div>
 
-        <!-- Normal Typing Area -->
+        <div id="library-status" style="color: var(--warning); font-weight: bold; margin-bottom: 12px; font-size: 1.1rem; display: none;">
+            Passage <span id="current-test-num">1</span> of <span id="total-test-num">5</span>
+        </div>
+
+        <!-- Normal Practice Typing Container -->
         <div class="typing-container glass" id="typing-container">
             <div class="text-display" id="text-display">
                 <div class="text-wrapper" id="text-wrapper"></div>
-                <div class="caret" id="caret" style="display:none;"></div>
+                <div class="caret style-line" id="caret"></div>
             </div>
-            <input type="text" class="input-hidden" id="input-area" autocomplete="off">
+            <input type="text" class="input-hidden" id="input-area" autocomplete="off" spellcheck="false">
             <div class="focus-prompt" id="focus-prompt">Click here or press any key to start...</div>
         </div>
 
-        <!-- Exam Mode Split Screen -->
+        <!-- Exam Mode Split Screen (TCS iON) -->
         <div class="exam-container" id="exam-container">
-            <div class="exam-box exam-master" id="exam-master">
-                <div class="exam-title">Master Passage (Read Only)</div>
-                <div id="exam-master-text"></div>
-            </div>
-            <div class="exam-box exam-response" id="exam-response">
-                <div class="exam-title">Your Response (Type Here)</div>
+            <div class="exam-box exam-master glass" id="exam-master-text" oncopy="return false;" onmousedown="return false;"></div>
+            <div class="exam-box exam-response glass" id="exam-response">
                 <div class="text-wrapper" id="exam-response-text"></div>
-                <div class="caret" id="exam-caret" style="display:none;"></div>
+                <div class="caret style-line" id="exam-caret"></div>
             </div>
-            <input type="text" class="input-hidden" id="exam-input-area" autocomplete="off">
+            <input type="text" class="input-hidden" id="exam-input-area" autocomplete="off" spellcheck="false" onpaste="return false;" oncopy="return false;">
         </div>
 
-        <!-- Live Chart -->
+        <!-- Live Graph -->
         <div class="live-chart-container glass" id="live-chart-container">
             <canvas id="liveChart"></canvas>
         </div>
 
-        <!-- Finish Button -->
-        <button class="action-btn finish-btn" id="finish-btn" onclick="finishTest()">Finish Test & See Result</button>
-
-        <!-- 3D Keyboard -->
+        <!-- 3D Visual Keyboard -->
         <div class="keyboard-area" id="keyboard-area">
-            <div class="keyboard" id="keyboard">
+            <div class="keyboard glass" id="keyboard">
                 <div class="key-row">
                     <div class="key" data-key="q">Q</div><div class="key" data-key="w">W</div><div class="key" data-key="e">E</div><div class="key" data-key="r">R</div><div class="key" data-key="t">T</div><div class="key" data-key="y">Y</div><div class="key" data-key="u">U</div><div class="key" data-key="i">I</div><div class="key" data-key="o">O</div><div class="key" data-key="p">P</div>
                 </div>
@@ -353,609 +378,546 @@
                 </div>
             </div>
         </div>
+
+        <button class="action-btn" id="finish-btn" style="display:none;" onclick="finishTest()">Submit Exam & Analyze</button>
     </div>
 
-    <!-- Paragraph Folder Modal -->
-    <div class="modal-overlay" id="paragraph-modal">
-        <div class="modal glass" style="max-width: 700px;">
-            <button class="modal-close-btn" onclick="closeParagraphModal()">✖</button>
-            <h2>Practice Tests</h2>
-            <p>Select a paragraph to practice:</p>
-            <div class="folder-grid">
-                <div class="folder-card" onclick="loadParagraph(1)"><div class="folder-icon">📄</div><div>Paragraph 1</div></div>
-                <div class="folder-card" onclick="loadParagraph(2)"><div class="folder-icon">📄</div><div>Paragraph 2</div></div>
-                <div class="folder-card" onclick="loadParagraph(3)"><div class="folder-icon">📄</div><div>Paragraph 3</div></div>
-                <div class="folder-card" onclick="loadParagraph(4)"><div class="folder-icon">📄</div><div>Paragraph 4</div></div>
-                <div class="folder-card" onclick="loadParagraph(5)"><div class="folder-icon">📄</div><div>Paragraph 5</div></div>
-                <div class="folder-card" onclick="loadParagraph(6)"><div class="folder-icon">📄</div><div>Paragraph 6</div></div>
-                <div class="folder-card" onclick="loadParagraph(7)"><div class="folder-icon">📄</div><div>Paragraph 7</div></div>
-                <div class="folder-card" onclick="loadParagraph(8)"><div class="folder-icon">📄</div><div>Paragraph 8</div></div>
-                <div class="folder-card" onclick="loadParagraph(9)"><div class="folder-icon">📄</div><div>Paragraph 9</div></div>
-                <div class="folder-card" onclick="loadParagraph(10)"><div class="folder-icon">📄</div><div>Paragraph 10</div></div>
+    <!-- Modals Workspace -->
+    <!-- Profile Modal -->
+    <div class="modal-overlay" id="profile-modal">
+        <div class="modal glass">
+            <button class="icon-btn" style="position:absolute; top:15px; right:15px; border-radius:50%;" onclick="closeModal('profile-modal')">✖</button>
+            <div class="profile-header">
+                <div class="profile-avatar">👨‍💻</div>
+                <div class="profile-level" id="profile-level-title" style="font-size: 1.5rem; font-weight: 900; color: var(--warning);">Level 1</div>
+                <div class="xp-bar-container"><div class="xp-bar" id="profile-xp-bar"></div></div>
+                <p style="color:var(--text-muted); font-size: 0.8rem; margin-top:5px;"><span id="profile-xp-text">0</span> XP (Next level at <span id="profile-next-xp">1000</span> XP)</p>
             </div>
+            <div class="stats" style="background:rgba(0,0,0,0.3); padding:20px; justify-content:center; gap:30px;">
+                <div class="stat-box"><h3 id="lt-tests">0</h3><p>Total Tests</p></div>
+                <div class="stat-box"><h3 id="lt-words">0</h3><p>Total Words</p></div>
+                <div class="stat-box"><h3 id="lt-time">0h</h3><p>Time Spent</p></div>
+                <div class="stat-box"><h3 id="lt-avgwpm" style="color:var(--primary)">0</h3><p>Avg WPM</p></div>
+            </div>
+            <h4 style="color: var(--accent); margin: 20px 0 10px; font-size: 1.2rem;">🏅 Achievements & Badges</h4>
+            <div class="badges-container" id="badges-container"></div>
         </div>
     </div>
 
-    <!-- Result Modal -->
-    <div class="modal-overlay" id="modal-overlay">
+    <!-- Complete Result & Analytics Modal -->
+    <div class="modal-overlay" id="result-modal">
         <div class="modal glass">
-            <button class="modal-close-btn" onclick="closeModal()">✖</button>
-            <h2 id="modal-title">Test Completed!</h2>
-            <div class="modal-stats">
-                <div class="modal-stat"><h3 id="modal-wpm" style="color:var(--primary)">0</h3><p>WPM</p></div>
-                <div class="modal-stat"><h3 id="modal-accuracy" style="color:var(--success)">0%</h3><p>Accuracy</p></div>
-                <div class="modal-stat"><h3 id="modal-errors" style="color:var(--error)">0</h3><p>Errors</p></div>
-                <div class="modal-stat"><h3 id="modal-time" style="color:var(--warning)">0s</h3><p>Duration</p></div>
+            <button class="icon-btn" style="position:absolute; top:15px; right:15px; border-radius:50%;" onclick="closeModal('result-modal')">✖</button>
+            <h2>Test Report 🏆</h2>
+            <p id="xp-earned-text" style="color: var(--warning); font-weight: 800; font-size: 1.2rem; margin-bottom: 20px;"></p>
+
+            <div class="stats" style="background:rgba(0,0,0,0.3); padding:15px; justify-content:center; gap:30px; margin-bottom: 15px;">
+                <div class="stat-box"><h3 id="modal-wpm" style="color:var(--primary)">0</h3><p>Net WPM</p></div>
+                <div class="stat-box"><h3 id="modal-accuracy" style="color:var(--success)">0%</h3><p>Accuracy</p></div>
+                <div class="stat-box"><h3 id="modal-errors" style="color:var(--error)">0</h3><p>Errors</p></div>
+                <div class="stat-box"><h3 id="modal-time" style="color:var(--warning)">0s</h3><p>Duration</p></div>
             </div>
             
-            <div id="exam-extra-stats" style="display: none; margin-bottom: 20px; color: var(--text-main);"></div>
-            
-            <div class="mistake-list-box" id="mistake-list-box" style="display:none;">
-                <h4>⚠️ Mistake Words (Added to Pool):</h4>
+            <!-- Strict SSC Govt Calc -->
+            <div id="ssc-report" style="display:none; text-align:left; background: rgba(0,0,0,0.3); padding: 15px; border-radius:10px; margin-bottom: 15px; font-family:'JetBrains Mono'; border: 1px solid var(--key-border);">
+                <h4 style="color:var(--warning); margin-bottom:10px;">🏛️ Strict Exam Calculation (SSC / Railway)</h4>
+                <div style="display:flex; justify-content:space-between; flex-wrap:wrap;">
+                    <p>Gross WPM: <span id="ssc-gross" style="font-weight:bold;">0</span></p>
+                    <p>Total Keystrokes: <span id="ssc-keys" style="font-weight:bold;">0</span></p>
+                    <p>Error Margin: <strong id="ssc-margin" style="color:var(--error)">0%</strong></p>
+                </div>
+                <p id="ssc-status" style="font-weight:bold; font-size:1.2rem; margin-top:10px; text-align:center;"></p>
+            </div>
+
+            <!-- Mistakes List Box -->
+            <div class="mistake-list-box" id="mistake-list-box" style="display:none; margin-bottom: 15px;">
+                <h4 style="color:var(--error); margin-bottom: 8px;">⚠️ Mistake Words (Added to Pool):</h4>
                 <div id="mistake-words-display"></div>
             </div>
 
-            <div class="charts-wrapper" id="charts-wrapper">
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 250px; text-align:left; background:rgba(0,0,0,0.2); padding:15px; border-radius:10px; border:1px solid var(--key-border);">
+                    <h4 style="color:var(--accent); margin-bottom: 10px;">🐌 Slowest Words:</h4>
+                    <div id="slow-words" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+                </div>
+                <div style="flex: 1; min-width: 250px; text-align:center; background:rgba(0,0,0,0.2); padding:15px; border-radius:10px; border:1px solid var(--key-border);">
+                    <h4 style="color:var(--warning); margin-bottom: 10px;">🔥 Error Heatmap:</h4>
+                    <div id="heatmap-grid" class="heatmap-grid"></div>
+                </div>
+            </div>
+
+            <div class="charts-wrapper">
                 <div class="chart-container"><canvas id="wpmChart"></canvas></div>
                 <div class="chart-container"><canvas id="pieChart"></canvas></div>
             </div>
 
-            <!-- Keyboard Heatmap -->
-            <div class="heatmap-keyboard" id="heatmap-keyboard">
-                <h4 style="color: var(--accent); margin-bottom: 10px;">Keyboard Heatmap (Mistakes)</h4>
-                <div id="heatmap-grid"></div>
+            <div style="margin-top: 25px; display:flex; justify-content:center; flex-wrap:wrap; gap:8px;">
+                <button class="action-btn secondary" id="btn-prev" onclick="prevTest()">⏮️ Previous Test</button>
+                <button class="action-btn" onclick="closeModal('result-modal'); resetTest();">🔄 Try Again</button>
+                <button class="action-btn secondary" id="btn-next" onclick="nextTest()">Next Test ⏭️</button>
+                <button class="action-btn" id="modal-mistake-btn" onclick="closeModal('result-modal'); startMistakePractice();" style="background: linear-gradient(45deg, var(--error), var(--accent)); display:none; color:#fff;">Practice Mistakes</button>
+                <button class="action-btn" onclick="printCertificate()" id="cert-btn" style="background: linear-gradient(45deg, #0ea5e9, #22c55e); display:none;">🖨️ Certificate</button>
             </div>
-            
-            <button class="action-btn secondary" onclick="copyResults()">📋 Copy / Cut Result</button>
-            <button class="action-btn" onclick="closeModal()">Try Again</button>
-            <button class="action-btn" id="modal-mistake-btn" onclick="closeModal(); startMistakePractice();" style="background: linear-gradient(45deg, var(--error), var(--accent)); display:none;">Practice Mistakes Now</button>
+        </div>
+    </div>
+
+    <div id="certificate-print">
+        <div class="cert-title">PROVAKAR TYPING MASTER</div>
+        <h2>Certificate of Achievement</h2>
+        <div style="font-size: 24px; margin: 30px 0;">This certifies that you have successfully completed the typing assessment with outstanding performance.</div>
+        <div class="cert-stats">Speed: <span id="print-wpm"></span> WPM | Accuracy: <span id="print-acc"></span>%</div>
+        <div class="cert-seal">Verified</div>
+        <p style="margin-top: 50px; font-style: italic;">Date: <span id="print-date"></span></p>
+    </div>
+
+    <div class="toast" id="achievement-toast">
+        <div style="font-size: 2rem;">🏅</div>
+        <div>
+            <div style="font-size: 0.8rem; color: var(--warning); font-weight: 700;">Badge Unlocked!</div>
+            <div id="toast-title" style="font-weight: 800; font-size: 1.1rem;">Speed Demon</div>
         </div>
     </div>
 
     <script>
-        // Text Banks
-        const paragraphs = [
-            "Success is not final, failure is not fatal: it is the courage to continue that counts. Keep typing and keep growing your skills every single day.",
-            "The quick brown fox jumps over the lazy dog. This sentence contains every letter of the English alphabet, making it a perfect pangram for practice.",
-            "Technology has revolutionized the way we work and communicate. In the modern digital age, being able to type quickly and accurately is a fundamental skill.",
-            "Programming requires logic, patience, and attention to detail. A single misplaced semicolon can break an entire application. Typing code accurately is crucial.",
-            "Government schemes are essential for the development of the nation. Railway recruitment boards conduct exams to fill vacancies. Staff Selection Commission holds competitive exams.",
-            "The art of typing is not just about speed, but also about consistency. A good typist knows that accuracy is the foundation upon which speed is built.",
-            "Keep calm and focus on the text provided. Do not panic if you make a mistake, just keep typing. The ultimate goal is to qualify with flying colors.",
-            "Digital India is a campaign launched by the Government of India to ensure that Government services are made available to citizens electronically by improving online infrastructure.",
-            "Practice makes perfect. This old saying holds true for typing as well. The more you practice, the better your muscle memory becomes, and the faster you will type.",
-            "Accuracy and speed are crucial for typing tests. Always read the instructions carefully before starting the exam. Ensure your keyboard is functioning properly before you begin."
+        // ==========================================
+        // 📚 PASSAGE LIBRARY (YOU CAN ADD MORE HERE)
+        // ==========================================
+        const textLibrary = [
+            "The Government of India has launched various digital initiatives to ensure that citizen services are made available electronically. Through an improved online infrastructure, the objective is to digitally empower the nation. Candidates appearing for the computer based typing test must understand that accuracy is heavily prioritized over raw speed in qualifying exams.",
+            "Success is not final, failure is not fatal: it is the courage to continue that counts. Keep typing and keep growing your skills every single day. A good typist knows that accuracy is the foundation upon which speed is built.",
+            "Technology has revolutionized the way we work and communicate. In the modern digital age, being able to type quickly and accurately is a fundamental skill. Programming requires logic, patience, and attention to detail. A single misplaced semicolon can break an entire application.",
+            "Digital India is a campaign launched by the Government to ensure that Government services are made available to citizens electronically. Practice makes perfect. This old saying holds true for typing as well. The more you practice, the better your muscle memory becomes.",
+            "Accuracy and speed are crucial for typing tests. Always read the instructions carefully before starting the exam. Ensure your keyboard is functioning properly before you begin. Government schemes are essential for the development of the nation."
         ];
 
         const quickBanks = {
-            words: ["Government", "Grain", "Grip", "Grass", "Green", "Success", "Typing", "Master", "Practice", "Keyboard", "Fingers", "Position", "Accuracy", "Speed", "Software", "Developer", "Future", "Digital", "World", "Animation", "Simulation", "Perfect", "Design", "Provakar"],
-            numbers: ["123", "456", "789", "42", "314", "99", "100", "2023", "7", "85", "12", "60", "500", "86400", "360", "180", "95", "1000", "777", "1024", "64", "256"],
-            advanced: ["Hello, @user!", "Is this 100% true?", "Wait... I know!", "Cost: $50.00", "Yes/No?", "Email@web.com", "{code: 'run'}", "<div id='1'>", "function() { return; }", "#hashtag", "~home/dir", "array[0] = 'x';", "if (x >= 10) {}", "class ProvaType {}", "https://test.com", "pass_word123!", "100*2=200"]
+            words: ["Government", "Grain", "Grip", "Grass", "Green", "Success", "Typing", "Master", "Practice", "Keyboard", "Accuracy", "Speed", "Software", "Digital", "Animation", "Provakar"],
+            numbers: ["123", "456", "789", "42", "314", "99", "100", "2023", "7", "85", "12", "60", "500", "86400", "360", "180", "95", "1000", "1024", "256"],
+            advanced: ["Hello, @user!", "Is this 100% true?", "Cost: $50.00", "Email@web.com", "{code: 'run'}", "<div id='1'>", "function() { return; }", "#hashtag", "array[0] = 'x';", "if (x >= 10) {}", "100*2=200"]
         };
 
-        const specialKeyMap = { '!': '1', '@': '2', '#': '3', '$': '4', '%': '5', '^': '6', '&': '7', '*': '8', '(': '9', ')': '0', '_': '-', '+': '=', '{': '[', '}': ']', '|': '\\', ':': ';', '"': "'", '<': ',', '>': '.', '?': '/' };
-        const punctuation = [".", ",", "!", "?", ";", ":"];
+        const specialKeyMap = { '!':'1', '@':'2', '#':'3', '$':'4', '%':'5', '^':'6', '&':'7', '*':'8', '(':'9', ')':'0', '_':'-', '+':'+', '{':'[', '}':']', '|':'\\', ':':';', '"':"'", '<':',', '>':'.', '?':'/' };
+        const punctuationList = [".", ",", "!", "?", ";", ":"];
 
-        // State Variables
-        let currentMode = "words";
-        let currentExamType = "ssc";
-        let timeLimit = 60; 
-        let isStopwatch = false;
-        let isPunctuation = false;
-        let isBlindMode = false;
-        let soundEnabled = false;
-        let currentTheme = 'neon';
-        let textToType = "";
-        let index = 0;
-        let errors = 0;
-        let timer = timeLimit;
-        let interval;
-        let started = false;
-        let typedChars = 0;
-        let correctChars = 0;
-        let wrongWords = 0;
-        let totalWordsTyped = 0;
-        let wpmHistory = [];
-        let wpmChart, pieChart, liveChart;
-        let audioCtx;
+        // State Core Variables
+        let currentMode = "library";
+        let currentTestIndex = 0;
+        let timeLimit = 60, timer = 60, isStopwatch = false;
+        let isExam = false, disableBackspace = false, isZen = false, isPunctuation = false;
+        let currentTheme = 'neon', soundTheme = 'none', audioCtx;
         
-        // Mistake Pool & Key Errors
-        let mistakePool = [];
-        let currentWordStart = 0;
-        let mistakesThisTest = [];
-        let keyErrors = {}; // { 'a': 2, 'b': 0, ... }
+        let textToType = "", index = 0, errors = 0, typedChars = 0, correctChars = 0;
+        let interval, started = false;
+        
+        let mistakePool = [], currentWordStart = 0, mistakesThisTest = [], keyErrors = {}, wordStats = [];
+        let wordStartIdx = 0, wordStartTime = 0, wpmHistory = [];
+        let wpmChart, pieChart, liveChart;
 
-        // DOM Elements
-        const textDisplay = document.getElementById('text-display');
-        const textWrapper = document.getElementById('text-wrapper');
-        const caret = document.getElementById('caret');
-        const examCaret = document.getElementById('exam-caret');
-        const inputArea = document.getElementById('input-area');
-        const examInputArea = document.getElementById('exam-input-area');
-        const timeDisplay = document.getElementById('time-display');
-        const modalOverlay = document.getElementById('modal-overlay');
-        const focusPrompt = document.getElementById('focus-prompt');
-        const typingContainer = document.getElementById('typing-container');
-        const examContainer = document.getElementById('exam-container');
-        const examMasterText = document.getElementById('exam-master-text');
-        const examResponseText = document.getElementById('exam-response-text');
-        const keyboardArea = document.getElementById('keyboard-area');
-        const finishBtn = document.getElementById('finish-btn');
-        const liveChartContainer = document.getElementById('live-chart-container');
-        const examExtraStats = document.getElementById('exam-extra-stats');
-        const mistakeCountBadge = document.getElementById('mistake-count');
-        const mistakeListBox = document.getElementById('mistake-list-box');
-        const mistakeWordsDisplay = document.getElementById('mistake-words-display');
-        const modalMistakeBtn = document.getElementById('modal-mistake-btn');
-        const heatmapKeyboard = document.getElementById('heatmap-keyboard');
-        const heatmapGrid = document.getElementById('heatmap-grid');
+        // Profile Data Engine
+        let pData = { xp: 0, level: 1, streak: 0, lastLogin: null, totalTests: 0, totalWords: 0, totalTime: 0, avgWpm: 0, badges: [] };
+        const badgeDefinitions = [
+            { id: 'first_blood', icon: '🩸', title: 'First Blood', desc: 'Complete 1st test' },
+            { id: 'speed_demon', icon: '⚡', title: 'Speed Demon', desc: 'Hit 80+ WPM' },
+            { id: 'sniper', icon: '🎯', title: 'Sniper', desc: '1m test with 100% Acc' },
+            { id: 'marathon', icon: '🏃', title: 'Marathon', desc: 'Type 10 mins total' },
+            { id: 'night_owl', icon: '🦉', title: 'Night Owl', desc: 'Midnight Theme' },
+            { id: 'streak_master',icon: '🔥', title: 'Streak Master', desc: '3-day streak' }
+        ];
 
-        // LocalStorage Functions
-        function saveState() {
-            localStorage.setItem('provakar_mistakes', JSON.stringify(mistakePool));
-            localStorage.setItem('provakar_theme', currentTheme);
-            localStorage.setItem('provakar_sound', soundEnabled);
-        }
         function loadState() {
+            const savedProfile = JSON.parse(localStorage.getItem('provakar_profile'));
+            if(savedProfile) pData = {...pData, ...savedProfile};
             const savedMistakes = JSON.parse(localStorage.getItem('provakar_mistakes'));
             if(savedMistakes) mistakePool = savedMistakes;
             const savedTheme = localStorage.getItem('provakar_theme');
             if(savedTheme) setTheme(savedTheme);
-            const savedSound = localStorage.getItem('provakar_sound') === 'true';
-            if(savedSound) { soundEnabled = true; document.getElementById('sound-toggle').checked = true; }
+
+            const today = new Date().toDateString();
+            if(pData.lastLogin !== today) {
+                const yesterday = new Date(Date.now() - 86400000).toDateString();
+                if(pData.lastLogin === yesterday) pData.streak++; else pData.streak = 1;
+                pData.lastLogin = today; saveState();
+            }
+            updateMiniStats();
+        }
+
+        function saveState() {
+            localStorage.setItem('provakar_profile', JSON.stringify(pData));
+            localStorage.setItem('provakar_mistakes', JSON.stringify(mistakePool));
+            localStorage.setItem('provakar_theme', currentTheme);
+            updateMiniStats();
+        }
+
+        function updateMiniStats() {
+            document.getElementById('mini-level').innerText = pData.level;
+            document.getElementById('mini-streak').innerText = pData.streak;
+            document.getElementById('mistake-count').innerText = mistakePool.length;
+        }
+
+        function checkBadges(netWpm, acc, time) {
+            if(pData.totalTests > 0) unlockBadge('first_blood');
+            if(netWpm >= 80) unlockBadge('speed_demon');
+            if(time >= 60 && acc === 100) unlockBadge('sniper');
+            if(pData.totalTime >= 600) unlockBadge('marathon');
+            if(currentTheme === 'midnight') unlockBadge('night_owl');
+            if(pData.streak >= 3) unlockBadge('streak_master');
+        }
+
+        function unlockBadge(id) {
+            if(!pData.badges.includes(id)) {
+                pData.badges.push(id); saveState();
+                const b = badgeDefinitions.find(x => x.id === id);
+                document.getElementById('toast-title').innerText = b.title;
+                const toast = document.getElementById('achievement-toast');
+                toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 4000);
+            }
+        }
+
+        function openProfileModal() {
+            document.getElementById('profile-level-title').innerText = `Level ${pData.level}`;
+            document.getElementById('profile-xp-text').innerText = pData.xp;
+            const nextXp = pData.level * 1000, prevXp = (pData.level - 1) * 1000;
+            document.getElementById('profile-next-xp').innerText = nextXp;
+            let percent = ((pData.xp - prevXp) / (nextXp - prevXp)) * 100;
+            document.getElementById('profile-xp-bar').style.width = Math.min(percent, 100) + '%';
+            document.getElementById('lt-tests').innerText = pData.totalTests;
+            document.getElementById('lt-words').innerText = pData.totalWords;
+            document.getElementById('lt-time').innerText = (pData.totalTime / 3600).toFixed(1) + 'h';
+            document.getElementById('lt-avgwpm').innerText = Math.round(pData.avgWpm);
+            
+            document.getElementById('badges-container').innerHTML = badgeDefinitions.map(b => 
+                `<div class="badge-box ${pData.badges.includes(b.id) ? 'unlocked' : ''}"><div class="badge-icon">${b.icon}</div><div style="font-size:0.8rem; font-weight:bold; color:var(--text-main);">${b.title}</div><div style="font-size:0.65rem; color:var(--text-muted); text-align:center;">${b.desc}</div></div>`
+            ).join('');
+            document.getElementById('profile-modal').classList.add('active');
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            isExam = (mode === 'exam');
+            document.querySelectorAll('.sidebar-section:nth-child(3) .sidebar-btn').forEach(b => b.classList.remove('active'));
+            
+            if(document.getElementById('mode-' + mode)) document.getElementById('mode-' + mode).classList.add('active');
+            
+            if(isExam) {
+                document.getElementById('typing-container').style.display = 'none';
+                document.getElementById('exam-container').classList.add('active');
+                document.getElementById('no-bs-toggle').checked = true; disableBackspace = true;
+            } else {
+                document.getElementById('typing-container').style.display = 'block';
+                document.getElementById('exam-container').classList.remove('active');
+            }
+            
+            if(mode === 'library' || mode === 'exam') {
+                document.getElementById('library-status').style.display = 'block';
+                document.getElementById('total-test-num').innerText = textLibrary.length;
+            } else {
+                document.getElementById('library-status').style.display = 'none';
+            }
+            resetTest();
+        }
+
+        function startMistakePractice() {
+            if(mistakePool.length === 0) { alert("No mistakes in pool! Make some mistakes first."); return; }
+            setMode('mistake');
+        }
+
+        function setTime(t) {
+            document.querySelectorAll('#duration-container .sidebar-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            if(t === 'infinity') { isStopwatch = true; timer = 0; }
+            else { isStopwatch = false; timeLimit = t; timer = t; }
+            resetTest();
+        }
+
+        function setTheme(t) {
+            currentTheme = t;
+            if(t === 'neon') document.body.removeAttribute('data-theme');
+            else document.body.setAttribute('data-theme', t);
+            document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+            if(event && event.target) event.target.classList.add('active');
+            saveState();
+        }
+
+        function togglePunctuation() { isPunctuation = document.getElementById('punct-toggle').checked; resetTest(); }
+        function toggleZen() { isZen = document.getElementById('zen-toggle').checked; document.body.classList.toggle('zen-mode', isZen); }
+        function toggleZenBtn() { document.getElementById('zen-toggle').checked = !isZen; toggleZen(); }
+        function toggleBackspace() { disableBackspace = document.getElementById('no-bs-toggle').checked; }
+        function toggleKeyboard() { document.getElementById('keyboard-area').classList.toggle('hidden'); }
+        function setCursor(val) { document.getElementById('caret').className = 'caret style-' + val; document.getElementById('exam-caret').className = 'caret style-' + val; }
+        function setSoundTheme(val) { soundTheme = val; }
+
+        function nextTest() {
+            if(currentTestIndex < textLibrary.length - 1) { currentTestIndex++; resetTest(); closeModal('result-modal'); }
+        }
+        function prevTest() {
+            if(currentTestIndex > 0) { currentTestIndex--; resetTest(); closeModal('result-modal'); }
         }
 
         function generateText(mode) {
-            if (mode === "paragraph") return paragraphs[Math.floor(Math.random() * paragraphs.length)];
-            if (mode === "exam") return paragraphs[0]; 
+            if (mode === "library" || mode === "exam") return textLibrary[currentTestIndex];
             if (mode === "mistake") {
-                if (mistakePool.length === 0) return "No mistakes! You are perfect.";
                 let result = [];
-                for(let i=0; i<50; i++) result.push(mistakePool[i % mistakePool.length]);
+                for(let i=0; i<40; i++) result.push(mistakePool[i % mistakePool.length]);
                 return result.join(" ");
             }
-            const bank = quickBanks[mode];
+            const bank = quickBanks[mode] || quickBanks.words;
             let result = [];
-            for(let i=0; i<100; i++) { 
+            for(let i=0; i<80; i++) {
                 let word = bank[Math.floor(Math.random() * bank.length)];
-                if (isPunctuation && mode === "words") word += punctuation[Math.floor(Math.random() * punctuation.length)];
-                result.push(word); 
+                if (isPunctuation && mode === "words") word += punctuationList[Math.floor(Math.random() * punctuationList.length)];
+                result.push(word);
             }
             return result.join(" ");
         }
 
         function initTest() {
-            liveChartContainer.classList.remove('active');
-            heatmapKeyboard.classList.remove('active');
-            
-            if(currentMode === "exam") {
-                typingContainer.style.display = 'none';
-                examContainer.classList.add('active');
-                keyboardArea.classList.add('hidden');
-                document.getElementById('hide-keyboard-toggle').checked = true;
-            } else {
-                typingContainer.style.display = 'block';
-                examContainer.classList.remove('active');
-            }
-            
             textToType = generateText(currentMode);
+            if(currentMode === "library" || currentMode === "exam") {
+                document.getElementById('current-test-num').innerText = currentTestIndex + 1;
+            }
+
             const textHtml = textToType.split('').map(char => `<span class="char">${char}</span>`).join('');
             
-            if(currentMode === "exam") {
-                examMasterText.innerHTML = textHtml;
-                examResponseText.innerHTML = textHtml;
-                caret.style.display = 'none';
-                examCaret.style.display = 'block';
+            if(isExam) {
+                document.getElementById('exam-master-text').innerHTML = textHtml;
+                document.getElementById('exam-response-text').innerHTML = textHtml;
+                document.getElementById('caret').style.display = 'none'; document.getElementById('exam-caret').style.display = 'block';
+                document.getElementById('exam-input-area').value = ""; document.getElementById('exam-input-area').focus();
             } else {
-                textWrapper.innerHTML = textHtml;
-                examCaret.style.display = 'none';
-                caret.style.display = 'block';
+                document.getElementById('text-wrapper').innerHTML = textHtml;
+                document.getElementById('exam-caret').style.display = 'none'; document.getElementById('caret').style.display = 'block';
+                document.getElementById('input-area').value = ""; document.getElementById('input-area').focus();
             }
             
-            index = 0; errors = 0; started = false; typedChars = 0; correctChars = 0;
-            wrongWords = 0; totalWordsTyped = 0;
-            wpmHistory = []; currentWordStart = 0; mistakesThisTest = []; keyErrors = {};
+            index = 0; errors = 0; typedChars = 0; correctChars = 0; started = false; 
+            if(!isStopwatch) timer = timeLimit; else timer = 0;
+            currentWordStart = 0; mistakesThisTest = []; keyErrors = {}; wordStats = []; wpmHistory = [];
             clearInterval(interval);
             
-            if (isStopwatch) { timer = 0; finishBtn.classList.add('active'); } 
-            else { timer = timeLimit; finishBtn.classList.remove('active'); }
-            
             if(liveChart) liveChart.destroy();
-            const ctxLive = document.getElementById('liveChart').getContext('2d');
-            liveChart = new Chart(ctxLive, {
-                type: 'line',
-                data: { labels: [], datasets: [{ label: 'Live WPM', data: [], borderColor: '#00f2fe', backgroundColor: 'rgba(0, 242, 254, 0.2)', fill: true, tension: 0.4, borderWidth: 2 }] },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { display: false } }, x: { display: false } } }
+            liveChart = new Chart(document.getElementById('liveChart').getContext('2d'), { 
+                type: 'line', 
+                data: { labels: [], datasets: [{ label: 'Live WPM', data: [], borderColor: '#00f2fe', backgroundColor: 'rgba(0, 242, 254, 0.2)', fill: true, tension: 0.4, borderWidth: 2 }] }, 
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { display: false }, x: { display: false } } } 
             });
             
-            updateStats();
-            highlightCurrentChar();
-            if(currentMode !== "exam") textWrapper.style.transform = 'translateY(0px)';
-            examResponseText.style.transform = 'translateY(0px)';
-            
-            if(currentMode === "exam") examInputArea.focus();
-            else inputArea.focus();
-            
-            if(currentMode === "exam") examInputArea.value = "";
-            else inputArea.value = "";
-            
-            updateTimerDisplay();
-            updateMistakeBadge();
-        }
-
-        function updateMistakeBadge() {
-            mistakeCountBadge.innerText = mistakePool.length;
-            if(mistakePool.length > 0) {
-                document.getElementById('mistake-btn').classList.remove('active');
-                if(currentMode === 'mistake') document.getElementById('mistake-btn').classList.add('active');
-            }
-            saveState();
+            updateStats(); highlightCurrentChar(); updateTimerDisplay();
+            document.getElementById('finish-btn').style.display = isExam ? 'inline-block' : 'none';
         }
 
         function highlightCurrentChar() {
-            const isExam = currentMode === "exam";
-            const chars = isExam ? examResponseText.children : textWrapper.children;
-            const activeCaret = isExam ? examCaret : caret;
-            const activeWrapper = isExam ? examResponseText : textWrapper;
-
-            if (index > 0 && chars[index-1]) chars[index-1].classList.remove('current', 'current-word');
-            if (index < chars.length) {
+            const activeWrap = isExam ? document.getElementById('exam-response-text') : document.getElementById('text-wrapper');
+            const activeCaret = isExam ? document.getElementById('exam-caret') : document.getElementById('caret');
+            const chars = activeWrap.children;
+            
+            if(index > 0 && chars[index-1]) chars[index-1].classList.remove('current', 'current-word');
+            if(index < chars.length) {
                 chars[index].classList.add('current');
                 
-                let wordStart = index;
-                while(wordStart > 0 && textToType[wordStart-1] !== ' ') wordStart--;
-                let wordEnd = index;
-                while(wordEnd < textToType.length && textToType[wordEnd] !== ' ') wordEnd++;
-                for(let i=wordStart; i<wordEnd; i++) {
-                    if(i !== index) chars[i].classList.add('current-word');
-                }
+                let wordStart = index; while(wordStart > 0 && textToType[wordStart-1] !== ' ') wordStart--;
+                let wordEnd = index; while(wordEnd < textToType.length && textToType[wordEnd] !== ' ') wordEnd++;
+                for(let i=wordStart; i<wordEnd; i++) if(i !== index) chars[i].classList.add('current-word');
 
-                // Smooth Caret Logic
-                const rect = chars[index].getBoundingClientRect();
-                const wrapperRect = activeWrapper.getBoundingClientRect();
-                activeCaret.style.left = (rect.left - wrapperRect.left + activeWrapper.scrollLeft) + 'px';
-                activeCaret.style.top = (rect.top - wrapperRect.top + activeWrapper.scrollTop) + 'px';
-                activeCaret.style.height = rect.height + 'px';
-
-                // Auto Scroll
-                const lineHeight = isExam ? 32 : 42;
-                const currentTop = chars[index].offsetTop;
-                if (currentTop > lineHeight) {
-                    activeWrapper.style.transform = `translateY(-${currentTop - lineHeight}px)`;
-                }
-
-                // Keyboard Highlight
-                let charToHighlight = textToType[index].toLowerCase();
-                if (specialKeyMap[textToType[index]]) charToHighlight = specialKeyMap[textToType[index]];
+                const rect = chars[index].getBoundingClientRect(), wrapRect = activeWrap.getBoundingClientRect();
+                activeCaret.style.left = (rect.left - wrapRect.left + activeWrap.scrollLeft) + 'px';
+                activeCaret.style.top = (rect.top - wrapRect.top + activeWrap.scrollTop) + 'px';
                 
+                const currentTop = chars[index].offsetTop;
+                if(currentTop > (isExam ? 35 : 42)) activeWrap.style.transform = `translateY(-${currentTop - (isExam ? 35 : 42)}px)`;
+                else activeWrap.style.transform = `translateY(0px)`;
+                
+                let charKey = textToType[index].toLowerCase();
+                if(specialKeyMap[textToType[index]]) charKey = specialKeyMap[textToType[index]];
                 document.querySelectorAll('.key').forEach(k => k.classList.remove('active'));
-                const keyToHighlight = document.querySelector(`.key[data-key="${charToHighlight}"]`);
-                if(keyToHighlight) keyToHighlight.classList.add('active');
+                const k = document.querySelector(`.key[data-key="${charKey}"]`);
+                if(k) k.classList.add('active');
             }
-        }
-
-        function playClick() {
-            if(!soundEnabled) return;
-            if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const o = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            o.connect(g); g.connect(audioCtx.destination);
-            o.frequency.value = Math.random() * 100 + 600; // random tick frequency
-            o.type = 'square';
-            g.gain.setValueAtTime(0.05, audioCtx.currentTime);
-            g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
-            o.start(audioCtx.currentTime); o.stop(audioCtx.currentTime + 0.05);
         }
 
         function handleInput(e) {
-            if (!started) { 
-                started = true; 
-                startTimer(); 
-                if(currentMode !== "exam") liveChartContainer.classList.add('active');
-            }
-
-            const currentValue = e.target.value;
-            const chars = currentMode === "exam" ? examResponseText.children : textWrapper.children;
+            if(!started) { started = true; startTimer(); wordStartTime = Date.now(); if(!isExam) document.getElementById('live-chart-container').classList.add('active'); }
             
-            if (currentValue.length < index) {
-                if(currentMode === "exam" && currentExamType === "railway") {
-                    if(index > 0 && textToType[index-1] === ' ') {
-                        e.target.value = currentValue + ' '; return;
-                    }
-                }
-                if (chars[index]) chars[index].classList.remove('current', 'current-word');
+            const val = e.target.value;
+            const activeWrap = isExam ? document.getElementById('exam-response-text') : document.getElementById('text-wrapper');
+            const chars = activeWrap.children;
+
+            if (val.length < index) {
+                if(disableBackspace) { e.target.value = textToType.substring(0, index); return; }
                 index--;
-                if (chars[index]) {
-                    if(chars[index].classList.contains('correct')) correctChars--;
-                    chars[index].classList.remove('correct', 'incorrect', 'current-word');
-                }
+                if(chars[index].classList.contains('correct')) correctChars--;
+                chars[index].className = 'char';
                 highlightCurrentChar(); updateStats(); return;
             }
 
-            const typedChar = currentValue[currentValue.length - 1];
-            const expectedChar = textToType[index];
+            const typed = val[val.length - 1], expected = textToType[index];
             typedChars++;
 
-            if (typedChar === expectedChar) {
-                chars[index].classList.add('correct'); correctChars++;
-            } else {
+            if(typed === expected) { chars[index].classList.add('correct'); correctChars++; } 
+            else { 
                 chars[index].classList.add('incorrect'); errors++;
-                // Track Key Errors for Heatmap
-                let baseKey = expectedChar.toLowerCase();
-                if (specialKeyMap[expectedChar]) baseKey = specialKeyMap[expectedChar];
-                keyErrors[baseKey] = (keyErrors[baseKey] || 0) + 1;
+                let bKey = expected.toLowerCase(); if(specialKeyMap[expected]) bKey = specialKeyMap[expected];
+                keyErrors[bKey] = (keyErrors[bKey] || 0) + 1;
             }
-            
-            playClick();
 
-            if (typedChar === ' ' && expectedChar === ' ') {
+            playAudio();
+
+            if (typed === ' ' && expected === ' ') {
                 let expectedWord = textToType.substring(currentWordStart, index).trim();
-                let typedWord = currentValue.substring(currentWordStart, index).trim();
-                
+                let typedWord = val.substring(currentWordStart, index).trim();
                 if (expectedWord !== typedWord) {
                     if (!mistakePool.includes(expectedWord)) mistakePool.push(expectedWord);
                     if (!mistakesThisTest.includes(expectedWord)) mistakesThisTest.push(expectedWord);
                 } else {
                     mistakePool = mistakePool.filter(w => w !== expectedWord);
                 }
-                currentWordStart = index + 1;
-                updateMistakeBadge();
+                currentWordStart = index + 1; updateMiniStats();
+            }
+
+            if(typed === ' ' || index === textToType.length - 1) {
+                const timeTaken = Date.now() - wordStartTime;
+                const wordStr = textToType.substring(wordStartIdx, index).trim();
+                if(wordStr.length > 2) wordStats.push({ word: wordStr, time: timeTaken });
+                wordStartIdx = index + 1; wordStartTime = Date.now();
             }
 
             index++; highlightCurrentChar(); updateStats();
-
-            if (index === textToType.length) {
-                let extraText = generateText(currentMode);
-                textToType += " " + extraText;
-                const newSpans = extraText.split('').map(char => `<span class="char">${char}</span>`).join('');
-                if(currentMode === "exam") {
-                    examMasterText.insertAdjacentHTML('beforeend', ` <span class="char"> </span>`);
-                    examMasterText.insertAdjacentHTML('beforeend', newSpans);
-                    examResponseText.insertAdjacentHTML('beforeend', ` <span class="char"> </span>`);
-                    examResponseText.insertAdjacentHTML('beforeend', newSpans);
-                } else {
-                    textWrapper.insertAdjacentHTML('beforeend', ` <span class="char"> </span>`);
-                    textWrapper.insertAdjacentHTML('beforeend', newSpans);
-                }
-            }
+            if(index === textToType.length) finishTest();
         }
 
-        inputArea.addEventListener('input', handleInput);
-        examInputArea.addEventListener('input', handleInput);
+        function playAudio() {
+            if(soundTheme === 'none') return;
+            if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if(audioCtx.state === 'suspended') audioCtx.resume();
+            const o = audioCtx.createOscillator(), g = audioCtx.createGain(), now = audioCtx.currentTime;
+            o.connect(g); g.connect(audioCtx.destination);
+            if(soundTheme === 'tick') { o.type='square'; o.frequency.setValueAtTime(800, now); g.gain.setValueAtTime(0.05, now); g.gain.exponentialRampToValueAtTime(0.001, now+0.05); o.start(now); o.stop(now+0.05); }
+            else if(soundTheme === 'mech') { o.type='triangle'; o.frequency.setValueAtTime(150, now); o.frequency.exponentialRampToValueAtTime(50, now+0.08); g.gain.setValueAtTime(0.2, now); g.gain.exponentialRampToValueAtTime(0.01, now+0.08); o.start(now); o.stop(now+0.08); }
+            else if(soundTheme === 'type') { o.type='square'; o.frequency.setValueAtTime(1200, now); g.gain.setValueAtTime(0.03, now); g.gain.exponentialRampToValueAtTime(0.001, now+0.04); o.start(now); o.stop(now+0.04); }
+        }
 
         document.addEventListener('keydown', (e) => {
-            if(currentMode === "exam") {
-                if (e.ctrlKey && (e.key === 'c' || e.key === 'v' || e.key === 'x')) e.preventDefault();
-            }
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                if(modalOverlay.classList.contains('active')) closeModal();
-                else resetTest();
-            }
+            if(e.key === 'Backspace' && disableBackspace && started) e.preventDefault();
+            if(e.key === 'Escape' && isZen) toggleZenBtn();
+            if(e.key === 'Enter' && !started && document.getElementById('result-modal').classList.contains('active')===false) { e.preventDefault(); resetTest(); }
         });
+
+        document.getElementById('input-area').addEventListener('input', handleInput);
+        document.getElementById('exam-input-area').addEventListener('input', handleInput);
+        document.getElementById('typing-container').addEventListener('click', () => document.getElementById('input-area').focus());
+        document.getElementById('exam-container').addEventListener('click', () => document.getElementById('exam-input-area').focus());
 
         function startTimer() {
             interval = setInterval(() => {
-                if (isStopwatch) timer++; else timer--;
-                updateTimerDisplay(); updateStats(true);
-                const wpm = parseInt(document.getElementById('wpm').innerText);
-                wpmHistory.push(wpm);
-                liveChart.data.labels.push(timer + 's');
-                liveChart.data.datasets[0].data.push(wpm);
-                liveChart.update('none');
-                if (!isStopwatch && timer === 0) finishTest();
+                if(isStopwatch) timer++; else timer--;
+                updateTimerDisplay(); updateStats();
+                const w = parseInt(document.getElementById('wpm').innerText);
+                wpmHistory.push(w); liveChart.data.labels.push(timer+'s'); liveChart.data.datasets[0].data.push(w); liveChart.update('none');
+                if(!isStopwatch && timer <= 0) finishTest();
             }, 1000);
         }
 
         function updateTimerDisplay() {
-            const m = Math.floor(Math.abs(timer) / 60);
-            const s = Math.abs(timer) % 60;
-            timeDisplay.innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            const m = Math.floor(Math.abs(timer) / 60), s = Math.abs(timer) % 60;
+            document.getElementById('time-display').innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
         }
 
         function updateStats() {
-            let timeElapsed = isStopwatch ? timer : timeLimit - timer;
-            const minutes = timeElapsed / 60;
-            let wpm = minutes > 0 ? Math.round((correctChars / 5) / minutes) : 0;
-
-            if (currentMode === "exam" && currentExamType === "railway") {
-                let netWords = totalWordsTyped - (wrongWords * 10);
-                if(netWords < 0) netWords = 0;
-                wpm = minutes > 0 ? Math.round(netWords / minutes) : 0;
-            }
-
+            const minElapsed = isStopwatch ? (timer/60) : ((timeLimit - timer) / 60);
+            const wpm = minElapsed > 0 ? Math.round((correctChars / 5) / minElapsed) : 0;
+            const acc = typedChars > 0 ? Math.round((correctChars / typedChars) * 100) : 100;
             document.getElementById('wpm').innerText = wpm;
-            const accuracy = typedChars > 0 ? Math.round((correctChars / typedChars) * 100) : 100;
-            document.getElementById('accuracy').innerText = `${accuracy}%`;
+            document.getElementById('accuracy').innerText = acc + "%";
             document.getElementById('errors').innerText = errors;
         }
 
         function finishTest() {
             clearInterval(interval);
-            inputArea.disabled = true; examInputArea.disabled = true;
-            liveChartContainer.classList.remove('active');
-            caret.style.display = 'none'; examCaret.style.display = 'none';
-            
-            let finalTime = isStopwatch ? timer : timeLimit;            
-            const m = Math.floor(finalTime / 60); const s = finalTime % 60;
-            const currentWpm = document.getElementById('wpm').innerText;
-            const currentAcc = document.getElementById('accuracy').innerText;
-            
-            document.getElementById('modal-wpm').innerText = currentWpm;
-            document.getElementById('modal-accuracy').innerText = currentAcc;
-            document.getElementById('modal-errors').innerText = errors;
-            document.getElementById('modal-time').innerText = `${m}m ${s}s`;
-            
-            examExtraStats.style.display = 'none';
-            mistakeListBox.style.display = 'none';
-            modalMistakeBtn.style.display = 'none';
+            document.getElementById('input-area').disabled = true; document.getElementById('exam-input-area').disabled = true;
+            document.getElementById('live-chart-container').classList.remove('active');
+            if(isZen) toggleZenBtn();
 
-            if (currentMode === "exam") {
-                examExtraStats.style.display = 'block';
-                if(currentExamType === "railway") {
-                    let netWords = totalWordsTyped - (wrongWords * 10);
-                    examExtraStats.innerHTML = `<p style="font-size: 1.2rem;">🚂 Railway Analysis: Status <strong style="color: ${netWords >= 300 ? 'var(--success)' : 'var(--error)'}">${netWords >= 300 ? 'PASS' : 'FAIL'}</strong></p>`;
-                } else {
-                    let errorMargin = typedChars > 0 ? (errors / typedChars) * 100 : 0;
-                    examExtraStats.innerHTML = `<p style="font-size: 1.2rem;">📝 SSC Analysis: Margin <strong style="color: ${errorMargin <= 20 ? 'var(--success)' : 'var(--error)'}">${errorMargin.toFixed(2)}%</strong></p>`;
-                }
-            }
+            const finalTime = isStopwatch ? timer : timeLimit - timer;
+            const minElapsed = finalTime / 60 || 1;
+            const grossWpm = Math.round((typedChars / 5) / minElapsed);
+            const netWpm = Math.round((correctChars / 5) / minElapsed);
+            const acc = typedChars > 0 ? Math.round((correctChars / typedChars) * 100) : 0;
 
+            const xpGained = typedChars + (netWpm * 10);
+            pData.xp += xpGained; const prevLvl = pData.level; pData.level = Math.floor(pData.xp / 1000) + 1;
+            pData.totalTests++; pData.totalTime += finalTime; pData.totalWords += Math.floor(correctChars / 5);
+            pData.avgWpm = pData.totalTests === 1 ? netWpm : ((pData.avgWpm * (pData.totalTests - 1)) + netWpm) / pData.totalTests;
+            checkBadges(netWpm, acc, finalTime); saveState();
+
+            document.getElementById('xp-earned-text').innerText = (pData.level > prevLvl) ? `🎉 LEVEL UP! You are now Level ${pData.level}!` : `+${xpGained} XP Earned! 🌟`;
+            document.getElementById('modal-wpm').innerText = netWpm; document.getElementById('modal-accuracy').innerText = acc + "%";
+            document.getElementById('modal-errors').innerText = errors; document.getElementById('modal-time').innerText = `${Math.floor(finalTime/60)}m ${finalTime%60}s`;
+
+            // SSC Mode
+            const sscDiv = document.getElementById('ssc-report');
+            if(isExam) {
+                sscDiv.style.display = 'block';
+                document.getElementById('ssc-gross').innerText = grossWpm; document.getElementById('ssc-keys').innerText = typedChars;
+                const errPer = typedChars > 0 ? ((errors / typedChars) * 100).toFixed(2) : 0;
+                document.getElementById('ssc-margin').innerText = errPer + "%";
+                const statBox = document.getElementById('ssc-status');
+                if(errPer <= 5.00 && netWpm >= 30) { statBox.innerText = "✅ PASS (Qualified for UR/OBC)"; statBox.style.color = "var(--success)"; } 
+                else { statBox.innerText = "❌ FAIL (Did not meet requirements)"; statBox.style.color = "var(--error)"; }
+            } else sscDiv.style.display = 'none';
+
+            // Mistakes Box
             if (mistakesThisTest.length > 0) {
-                mistakeListBox.style.display = 'block';
-                mistakeWordsDisplay.innerHTML = mistakesThisTest.map(w => `<span class="mistake-word">${w}</span>`).join('');
-                modalMistakeBtn.style.display = 'inline-block';
+                document.getElementById('mistake-list-box').style.display = 'block';
+                document.getElementById('mistake-words-display').innerHTML = mistakesThisTest.map(w => `<span class="mistake-word">${w}</span>`).join('');
+                document.getElementById('modal-mistake-btn').style.display = 'inline-block';
+            } else {
+                document.getElementById('mistake-list-box').style.display = 'none';
+                document.getElementById('modal-mistake-btn').style.display = 'none';
             }
 
-            renderCharts();
-            renderHeatmap();
-            modalOverlay.classList.add('active');
-            finishBtn.classList.remove('active');
-        }
+            // Slow Words
+            wordStats.sort((a, b) => b.time - a.time); const slowest = wordStats.slice(0, 3);
+            document.getElementById('slow-words').innerHTML = slowest.length > 0 ? slowest.map(w => `<span style="background:rgba(255,255,255,0.1); border:1px solid var(--key-border); padding:5px 10px; border-radius:5px;">${w.word} (${(w.time/1000).toFixed(1)}s)</span>`).join('') : "<span>No data</span>";
 
-        function renderCharts() {
-            if(wpmChart) wpmChart.destroy();
-            if(pieChart) pieChart.destroy();
-            const ctxWpm = document.getElementById('wpmChart').getContext('2d');
-            const ctxPie = document.getElementById('pieChart').getContext('2d');
-            const labels = wpmHistory.map((_, i) => `${i+1}s`);
-            const baseOptions = { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: getComputedStyle(document.body).getPropertyValue('--text-main') } } }, scales: { y: { beginAtZero: true, ticks: { color: '#94a3b8' } }, x: { ticks: { color: '#94a3b8' } } } };
-
-            wpmChart = new Chart(ctxWpm, {
-                type: 'line',
-                data: { labels, datasets: [{ label: 'WPM', data: wpmHistory, borderColor: '#00f2fe', backgroundColor: 'rgba(0, 242, 254, 0.2)', fill: true, tension: 0.4 }] },
-                options: baseOptions
-            });
-            const incorrectChars = typedChars - correctChars;
-            pieChart = new Chart(ctxPie, {
-                type: 'doughnut',
-                data: { labels: ['Correct', 'Incorrect'], datasets: [{ data: [correctChars, incorrectChars], backgroundColor: ['#00ff9d', '#ff073a'], hoverOffset: 8 }] },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: getComputedStyle(document.body).getPropertyValue('--text-main') } } } }
-            });
-        }
-
-        function renderHeatmap() {
-            heatmapKeyboard.classList.add('active');
-            const keysLayout = [
-                ['q','w','e','r','t','y','u','i','o','p'],
-                ['a','s','d','f','g','h','j','k','l'],
-                ['z','x','c','v','b','n','m'],
-                [' ']
-            ];
-            let html = '';
-            keysLayout.forEach(row => {
-                html += '<div class="key-row" style="display:flex; justify-content:center; gap:4px; margin-bottom:4px;">';
-                row.forEach(k => {
-                    const count = keyErrors[k] || 0;
-                    let heatClass = '';
-                    if(count >= 3) heatClass = 'heat-3';
-                    else if(count === 2) heatClass = 'heat-2';
-                    else if(count === 1) heatClass = 'heat-1';
-                    
-                    const displayKey = k === ' ' ? 'Space' : k.toUpperCase();
-                    const countBadge = count > 0 ? `<div class="heatmap-count">${count}</div>` : '';
-                    
-                    html += `<div class="heatmap-key ${heatClass}" style="${k===' '?'width:200px;':''}">${displayKey}${countBadge}</div>`;
+            // Heatmap Setup
+            const kl = [ ['q','w','e','r','t','y','u','i','o','p'], ['a','s','d','f','g','h','j','k','l'], ['z','x','c','v','b','n','m'], [' '] ];
+            let hHtml = '';
+            kl.forEach(r => {
+                hHtml += '<div style="display:flex; justify-content:center; gap:4px;">';
+                r.forEach(k => {
+                    const c = keyErrors[k] || 0; let hc = '';
+                    if(c >= 3) hc='heat-3'; else if(c===2) hc='heat-2'; else if(c===1) hc='heat-1';
+                    hHtml += `<div class="heatmap-key ${hc}" style="${k===' '?'width:150px;':''}">${k===' '?'Space':k.toUpperCase()}</div>`;
                 });
-                html += '</div>';
+                hHtml += '</div>';
             });
-            heatmapGrid.innerHTML = html;
+            document.getElementById('heatmap-grid').innerHTML = hHtml;
+
+            // Nav Buttons
+            document.getElementById('btn-prev').style.display = (currentMode === 'library' || currentMode === 'exam') && currentTestIndex > 0 ? 'inline-block' : 'none';
+            document.getElementById('btn-next').style.display = (currentMode === 'library' || currentMode === 'exam') && currentTestIndex < textLibrary.length - 1 ? 'inline-block' : 'none';
+
+            // Certificate
+            if(netWpm >= 30 && acc >= 90) {
+                document.getElementById('cert-btn').style.display = 'inline-block';
+                document.getElementById('print-wpm').innerText = netWpm; document.getElementById('print-acc').innerText = acc; document.getElementById('print-date').innerText = new Date().toLocaleDateString();
+            } else document.getElementById('cert-btn').style.display = 'none';
+
+            renderCharts(correctChars, (typedChars - correctChars));
+            document.getElementById('result-modal').classList.add('active');
         }
 
-        function copyResults() {
-            let resultText = `=== PROVAKAR Typing Master Result ===\n`;
-            resultText += `Mode: ${currentMode.toUpperCase()}\nWPM: ${document.getElementById('modal-wpm').innerText}\nAccuracy: ${document.getElementById('modal-accuracy').innerText}\nErrors: ${document.getElementById('modal-errors').innerText}\nDuration: ${document.getElementById('modal-time').innerText}\n`;
-            if (mistakesThisTest.length > 0) resultText += `\nMistake Words:\n${mistakesThisTest.join(', ')}\n`;
-            navigator.clipboard.writeText(resultText).then(() => alert('Result copied to clipboard!'));
+        function renderCharts(corr, incorr) {
+            if(wpmChart) wpmChart.destroy(); if(pieChart) pieChart.destroy();
+            const l = wpmHistory.map((_, i) => `${i+1}s`), tc = getComputedStyle(document.body).getPropertyValue('--text-main');
+            wpmChart = new Chart(document.getElementById('wpmChart').getContext('2d'), { type: 'line', data: { labels: l, datasets: [{ label: 'WPM', data: wpmHistory, borderColor: '#00f2fe', backgroundColor: 'rgba(0, 242, 254, 0.2)', fill: true, tension: 0.4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: tc } } }, scales: { y: { ticks: { color: tc } }, x: { ticks: { color: tc } } } } });
+            pieChart = new Chart(document.getElementById('pieChart').getContext('2d'), { type: 'doughnut', data: { labels: ['Correct', 'Incorrect'], datasets: [{ data: [corr, incorr], backgroundColor: ['#00ff9d', '#ff073a'], borderColor: 'transparent' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: tc } } } } });
         }
 
-        // UI Control Functions
-        function setMode(mode) {
-            currentMode = mode;
-            document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
-            if(mode === 'words') document.getElementById('mode-words').classList.add('active');
-            else if(mode === 'numbers') document.getElementById('mode-numbers').classList.add('active');
-            else if(mode === 'advanced') document.getElementById('mode-advanced').classList.add('active');
-            else if(mode === 'exam') document.getElementById('exam-btn').classList.add('active');
-            if(mode === 'exam') document.getElementById('exam-type-selector').style.display = 'block';
-            else document.getElementById('exam-type-selector').style.display = 'none';
-            resetTest();
-        }
+        function printCertificate() { window.print(); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        function resetTest() { document.getElementById('input-area').disabled = false; document.getElementById('exam-input-area').disabled = false; initTest(); }
 
-        function startMistakePractice() {
-            if(mistakePool.length === 0) { alert("No mistakes in pool! Make some mistakes first."); return; }
-            currentMode = 'mistake';
-            document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('mistake-btn').classList.add('active');
-            document.getElementById('exam-type-selector').style.display = 'none';
-            resetTest();
-        }
-
-        function setExamType(type) {
-            currentExamType = type;
-            document.getElementById('exam-ssc').classList.remove('active');
-            document.getElementById('exam-railway').classList.remove('active');
-            document.getElementById('exam-'+type).classList.add('active');
-            resetTest();
-        }
-
-        function setTime(t) {
-            document.querySelectorAll('.sidebar-section')[3].querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
-            event.target.classList.add('active');
-            if(t === 'infinity') isStopwatch = true;
-            else { isStopwatch = false; timeLimit = parseInt(t); }
-            resetTest();
-        }
-
-        function setTheme(theme) {
-            currentTheme = theme;
-            if(theme === 'neon') document.body.removeAttribute('data-theme');
-            else document.body.setAttribute('data-theme', theme);
-            document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
-            event.target.classList.add('active');
-            saveState();
-        }
-
-        function toggleSound() { soundEnabled = document.getElementById('sound-toggle').checked; saveState(); }
-        function togglePunctuation() { isPunctuation = document.getElementById('punct-toggle').checked; resetTest(); }
-        function toggleBlindMode() { isBlindMode = document.getElementById('blind-toggle').checked; textDisplay.classList.toggle('blind'); }
-        function toggleKeyboard() { keyboardArea.classList.toggle('hidden'); }
-        
-        function openParagraphModal() { document.getElementById('paragraph-modal').classList.add('active'); }
-        function closeParagraphModal() { document.getElementById('paragraph-modal').classList.remove('active'); }
-        function loadParagraph(num) {
-            currentMode = 'paragraph';
-            document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
-            closeParagraphModal();
-            textToType = paragraphs[num-1];
-            textWrapper.innerHTML = textToType.split('').map(char => `<span class="char">${char}</span>`).join('');
-            index = 0; errors = 0; started = false; typedChars = 0; correctChars = 0;
-            wpmHistory = []; currentWordStart = 0; mistakesThisTest = []; keyErrors = {};
-            clearInterval(interval);
-            if (isStopwatch) { timer = 0; finishBtn.classList.add('active'); } else { timer = timeLimit; finishBtn.classList.remove('active'); }
-            updateStats(); highlightCurrentChar(); textWrapper.style.transform = 'translateY(0px)';
-            inputArea.value = ""; inputArea.focus(); updateTimerDisplay();
-        }
-
-        function toggleFullscreen() {
-            if (!document.fullscreenElement) document.documentElement.requestFullscreen();
-            else if (document.exitFullscreen) document.exitFullscreen();
-        }
-        function closeOrReset() { if(modalOverlay.classList.contains('active')) closeModal(); else resetTest(); }
-        function goBack() { setMode('words'); }
-        function closeModal() { modalOverlay.classList.remove('active'); inputArea.disabled = false; examInputArea.disabled = false; resetTest(); }
-        function resetTest() { clearInterval(interval); inputArea.disabled = false; examInputArea.disabled = false; initTest(); }
-
-        inputArea.addEventListener('blur', () => { if(!modalOverlay.classList.contains('active')) focusPrompt.style.display = 'flex'; });
-        inputArea.addEventListener('focus', () => { focusPrompt.style.display = 'none'; });
-        examInputArea.addEventListener('blur', () => { if(!modalOverlay.classList.contains('active')) focusPrompt.style.display = 'flex'; });
-        examInputArea.addEventListener('focus', () => { focusPrompt.style.display = 'none'; });
-        typingContainer.addEventListener('click', () => { inputArea.focus(); });
-        examContainer.addEventListener('click', () => { examInputArea.focus(); });
-
-        // Initial Load
-        loadState();
-        initTest();
+        window.onload = () => { loadState(); initTest(); };
     </script>
 </body>
 </html>
